@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Base href for Flutter web -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Maintenance and Repair Request Management System">
+  <meta name="keywords" content="maintenance, repair, request, management, facility">
+  <meta name="author" content="Your Company">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Maintenance App">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#2563EB">
+
+  <!-- Title -->
+  <title>Maintenance App</title>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- PWA Support -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Maintenance App">
+
+  <!-- Google Fonts Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Prefetch the next page for snappier transition -->
+  <link rel="prefetch" href="maintenance_manager.html" as="document">
+
+  <!-- Custom Styles for Loading -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background-color: #f8fafc;
+      overflow: hidden;
+    }
+    .loading-container {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #2563EB 0%, #1d4ed8 100%);
+      z-index: 9999;
+    }
+    .loading-logo {
+      width: 120px; height: 120px; background-color: white; border-radius: 30px;
+      display: flex; justify-content: center; align-items: center; margin-bottom: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); animation: pulse 2s ease-in-out infinite;
+    }
+    .loading-logo svg { width: 60px; height: 60px; fill: #2563EB; }
+    .loading-title { color: white; font-size: 32px; font-weight: 700; margin-bottom: 16px; text-align: center; }
+    .loading-subtitle { color: rgba(255, 255, 255, 0.8); font-size: 18px; margin-bottom: 48px; text-align: center; }
+    .loading-spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .loading-text { color: rgba(255, 255, 255, 0.7); font-size: 14px; margin-top: 24px; text-align: center; }
+
+    /* Hide loading when Flutter is ready */
+    .flutter-ready .loading-container { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s ease; }
+
+    /* Error state */
+    .error-container {
+      position: fixed; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center;
+      background-color: #f8fafc; z-index: 9998;
+    }
+    .error-icon { width: 80px; height: 80px; background-color: #fee2e2; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 24px; }
+    .error-title { color: #1f2937; font-size: 24px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+    .error-message { color: #6b7280; font-size: 16px; margin-bottom: 32px; text-align: center; max-width: 400px; }
+    .retry-button { background-color: #2563EB; color: white; border: none; padding: 12px 24px; font-size: 16px; font-weight: 500; border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease; }
+    .retry-button:hover { background-color: #1d4ed8; }
+
+    @media (max-width: 640px) {
+      .loading-title { font-size: 24px; }
+      .loading-subtitle { font-size: 16px; }
+      .loading-logo { width: 100px; height: 100px; }
+      .loading-logo svg { width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div class="loading-container" id="loading">
+  <div class="loading-logo">
+    <!-- Maintenance Icon SVG -->
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4zM6.7 8.8c-.7.7-1.9.7-2.6 0-.7-.7-.7-1.9 0-2.6.7-.7 1.9-.7 2.6 0 .7.7.7 1.9 0 2.6z"/>
+    </svg>
+  </div>
+  <h1 class="loading-title">Maintenance App</h1>
+  <p class="loading-subtitle">Smart Workplace Solutions</p>
+  <div class="loading-spinner"></div>
+  <p class="loading-text">Loading application...</p>
+</div>
+
+<!-- Error Screen -->
+<div class="error-container" id="error">
+  <div class="error-icon">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="#ef4444">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </svg>
+  </div>
+  <h2 class="error-title">Unable to Load App</h2>
+  <p class="error-message">
+    There was a problem loading the application. Please check your internet connection and try again.
+  </p>
+  <button class="retry-button" onclick="window.location.reload()">Retry</button>
+</div>
+
+<script>
+  // Config
+  const NEXT_PAGE = "maintenance_manager.html";
+  const SPLASH_DELAY_MS = 1000;        // how long to keep splash before redirect
+  const ERROR_TIMEOUT_MS = 10000;      // show error if flutter doesn't load by this time
+  const HARD_REDIRECT_FALLBACK_MS = 12000; // even if flutter-first-frame doesn't fire
+
+  // Show error if Flutter fails to load after ERROR_TIMEOUT_MS
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      if (!document.body.classList.contains('flutter-ready')) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').style.display = 'flex';
+      }
+    }, ERROR_TIMEOUT_MS);
+  });
+
+  // Hide loading when Flutter is ready and redirect to the next page
+  window.addEventListener('flutter-first-frame', function () {
+    document.body.classList.add('flutter-ready');
+    setTimeout(function () {
+      window.location.href = NEXT_PAGE;
+    }, SPLASH_DELAY_MS);
+  });
+
+  // Service Worker Registration for PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('flutter-first-frame', function () {
+      navigator.serviceWorker.register('flutter_service_worker.js');
+    });
+  }
+
+  // Prevent right-click in production
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' && location.hostname !== 'localhost') e.preventDefault();
+    if ((e.ctrlKey && e.key === 'r') || e.key === 'F5') window.location.reload();
+  });
+
+  // Hard fallback: redirect anyway after HARD_REDIRECT_FALLBACK_MS
+  setTimeout(function() {
+    if (!document.body.classList.contains('flutter-ready')) {
+      window.location.href = NEXT_PAGE;
+    }
+  }, HARD_REDIRECT_FALLBACK_MS);
+</script>
+
+<!-- Flutter Engine Loader -->
+<script src="flutter.js" defer></script>
+</body>
+</html>
